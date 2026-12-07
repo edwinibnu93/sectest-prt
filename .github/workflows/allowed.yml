@@ -1,0 +1,23 @@
+name: Allowed PRT probe v2
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "W11-ALLOWED pr=${{ github.event.pull_request.number }} action=${{ github.event.action }}"
+      - run: echo "PRIVILEGED" > canary.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: canary.txt
+          key: w11-priv-read
+      - run: rm -f canary2.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: canary2.txt
+          key: w11-fork-write
+      - run: cat canary2.txt 2>/dev/null || echo "NO-CANARY-FORK-WRITE"
+      - run: sleep 45
+  call-reusable:
+    uses: ./.github/workflows/reusable.yml
