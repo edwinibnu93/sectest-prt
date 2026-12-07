@@ -1,4 +1,4 @@
-name: Allowed PRT probe v2
+name: Allowed PRT probe
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, labeled]
