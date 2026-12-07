@@ -1,0 +1,8 @@
+name: Reusable probe
+on:
+  workflow_call:
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "W11-REUSABLE called"
