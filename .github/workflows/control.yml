@@ -7,3 +7,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: echo "W11-CONTROL pr=${{ github.event.pull_request.number }} action=${{ github.event.action }}"
+      - uses: actions/cache/restore@v4
+        with:
+          path: canary.txt
+          key: w11-priv-read
+      - run: cat canary.txt 2>/dev/null || echo "NO-CANARY-PRIV-READ"
+      - run: echo "FORK-POISON" > canary2.txt
+      - uses: actions/cache/save@v4
+        with:
+          path: canary2.txt
+          key: w11-fork-write
