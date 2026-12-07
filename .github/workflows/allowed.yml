@@ -8,3 +8,5 @@ jobs:
     steps:
       - run: echo "W11-ALLOWED pr=${{ github.event.pull_request.number }} action=${{ github.event.action }}"
       - run: sleep 45
+  call-reusable:
+    uses: ./.github/workflows/reusable.yml
