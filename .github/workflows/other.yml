@@ -1,0 +1,9 @@
+name: Other PRT probe
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "W11-OTHER pr=${{ github.event.pull_request.number }} action=${{ github.event.action }}"
