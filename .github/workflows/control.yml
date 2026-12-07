@@ -1,0 +1,9 @@
+name: Control PR probe
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "W11-CONTROL pr=${{ github.event.pull_request.number }} action=${{ github.event.action }}"
