@@ -1,0 +1,8 @@
+name: All-types PRT probe
+on:
+  pull_request_target:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "W11-ALLTYPES pr=${{ github.event.pull_request.number }} action=${{ github.event.action }}"
